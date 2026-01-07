@@ -2,29 +2,41 @@
 {
     public class Program
     {
+        const string IncorrectNumber = "Error, you didn't put a correct number.";
         public static void Main()
         {
-            int x = 10;
-            int y = 20;
+            const string AskNumber = "Choose the number of the weekend day: ";
 
-            Modify(x);
-            ModifyRef(ref y);
+            Console.Write(AskNumber);
+            bool validNumber = Int32.TryParse(Console.ReadLine(), out int number);
 
-            Console.WriteLine($"x={x}, y={y}");
+            if (validNumber)
+            {
+                Console.WriteLine(GetWeekDay(number));
+            } else
+            {
+                Console.WriteLine(IncorrectNumber);
+            }
+            
         }
-        public static void Modify(int num)
+        public static string GetWeekDay(int dayNumber) 
         {
-            num = num + 5;
-        }
-        public static void ModifyRef(ref int num)
-        {
-            num = num + 5;
+            if (dayNumber > 0 && dayNumber <= 7)
+            {
+                if (dayNumber == 1) return "Monday";
+                if (dayNumber == 2) return "Tuesday";
+                if (dayNumber == 3) return "Wednesday";
+                if (dayNumber == 4) return "Thursday";
+                if (dayNumber == 5) return "Friday";
+                if (dayNumber == 6) return "Saturday";
+                if (dayNumber == 7) return "Sunday";
+            }
+            else
+            {
+                return IncorrectNumber;
+            }
+
+            return IncorrectNumber;
         }
     }
 }
-
-/*
- * En C#, els paràmetres es passen per valor per defecte, així que Modify(x) només modifica una còpia de x en un espai de memòria diferent, i el valor original no canvia.
- * Amb ref, com ModifyRef(ref y), el paràmetre es passa per referència, és a dir, el mètode treballa directament sobre la mateixa posició de memòria que la variable original,
- * així que y sí que s'actualitza. Per això, després de cridar-los, x segueix sent 10 i passa a 25.
- */
