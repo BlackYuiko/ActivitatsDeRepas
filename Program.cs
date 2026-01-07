@@ -15,7 +15,6 @@
             int oddCounter = 0;
             string? inputUser;
 
-
             int[] arrayNumbers = new int[UserNumbers];
 
             for (int i = 0; i < UserNumbers; i++)
